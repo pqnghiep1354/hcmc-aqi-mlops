@@ -40,7 +40,10 @@ You need Docker with Compose, about 4 GB of RAM for Docker, and Python 3.11 for 
    _AIRFLOW_WWW_USER_PASSWORD=change-me
    _PIP_ADDITIONAL_REQUIREMENTS=
    MLFLOW_TRACKING_URI=http://host.docker.internal:5000
+   AIRFLOW__WEBSERVER__SECRET_KEY=        # python -c "import secrets; print(secrets.token_hex(16))"
    ```
+
+   `config/airflow.cfg` holds only a placeholder for the webserver secret key; the variable above overrides it.
 
 3. **MLflow.** No MLflow server is defined in the compose files. Start one on the host, for example
    `mlflow server --host 0.0.0.0 --port 5000`.
